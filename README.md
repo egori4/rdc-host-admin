@@ -50,6 +50,30 @@ docker logs --tail 30 rdc-host-admin
 
 The update keeps the paired identity and previous container as a stopped rollback backup. It disconnects the remote RDC session briefly. See [deployment instructions](docs/DEPLOYMENT.md#7-upgrade) for checking runtime versions, disabling automatic updates and rolling back. Automatic execution of new upstream npm releases as host root is a security tradeoff. On customer or sensitive systems where upstream runtime updates require explicit approval, opt out with `RDC_AUTO_UPDATE=false`.
 
+## VS Code User Configuration (mcp.json)
+
+Use this method if you prefer configuring MCP servers directly through VS Code's editor-managed configuration settings.
+
+1. Open the Command Palette using Ctrl+Shift+P (or Cmd+Shift+P). Ensure the input field starts with the `>` symbol.
+2. Type and select **MCP: Open User Configuration** to open `mcp.json`.
+3. Add the following JSON structure.
+
+   > **Important:** Editor-managed `mcp.json` uses the top-level key `"servers"` instead of `"mcpServers"`.
+
+   ```json
+   {
+     "servers": {
+       "remote-desktop-commander": {
+         "type": "http",
+         "url": "https://mcp.desktopcommander.app/mcp"
+       }
+     }
+   }
+   ```
+
+4. Save the file.
+5. Click the inline **Start** or **Authenticate** CodeLens button that appears directly above `"remote-desktop-commander"` inside the editor.
+
 ## Working with the host
 
 File tools can access the host under `/host`. Commands normally run in the container, with its included utilities. Use `hostsh` to run a command in the host's namespaces and filesystem:
